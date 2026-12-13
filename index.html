@@ -50,7 +50,7 @@
               2026 한신대 감성컴퓨팅 기말과제: <span class="text-sky-400">멀티모달 정서 인터랙션 AI (Affective Loop)</span>
             </h1>
             <span class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-medium">
-              468 Landmarks · 6 Emotions · Gemini 2.5
+              468 Landmarks · 6 Emotions · Gemini 3.5
             </span>
           </div>
           <p class="text-xs text-slate-400 mt-1">
@@ -378,7 +378,7 @@
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-sm font-bold text-white">AI 공감 챗봇 (Gemini 2.5 Flash)</h2>
+                <h2 class="text-sm font-bold text-white">AI 공감 챗봇 (Gemini 3.5 Flash-Lite)</h2>
                 <span id="personaBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">
                   🌿 코칭형 페르소나
                 </span>
@@ -686,7 +686,7 @@
       const label = document.getElementById('modeLabel');
       if (state.useRealGemini) {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse';
-        label.textContent = 'Gemini 2.5 연동';
+        label.textContent = 'Gemini 3.5 연동';
         label.className = 'font-semibold text-sky-300';
       } else {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
@@ -1244,7 +1244,7 @@
     }
 
     // ==========================================
-    // 6. CHATBOT & GEMINI 2.5 API INTEGRATION
+    // 6. CHATBOT & GEMINI 3.5 API INTEGRATION
     // ==========================================
     function sendSuggestedText(text) {
       document.getElementById('chatInput').value = text;
@@ -1283,7 +1283,7 @@
 
     async function callGeminiApi(systemInstruction, userMessage) {
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(state.apiKey)}`;
         const response = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
